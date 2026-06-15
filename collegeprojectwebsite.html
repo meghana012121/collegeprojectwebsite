@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+ <html>
+ <head>
+ <meta charset="UTF-8">
+ <title>college project website</title>
+ <style>
+ body {
+ margin:0;
+ font-family:"Segoe UI",Arial,sans-serif;
+ background-color:#f4f6f8;
+ color: #1f2937;
+ font-size: 15.5px;
+ line-height: 1.6;
+}
+
+header {
+background-color: #111827;
+color:#ffffff;
+padding: 20px;
+text-align: center;
+}
+
+header h1 {
+margin: 0;
+font-size: 32px;
+}
+
+header p {
+margin-top: 8px;
+font-size: 16px;
+color: #d1d5db;
+}
+
+nav {
+background-color: #1f2937;
+padding: 12px;
+text-align: center;
+}
+
+nav a {
+color: #e5e7eb;
+margin: 0 18px;
+text-decoration: none;
+font-weight: 500;
+}
+
+nav a:hover {
+color: #22c55e;
+}
+
+section {
+background-color: white;
+margin: 30px;
+padding: 25px;
+border-radius: 10px;
+max-width: 900px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+}
+
+section h2 {
+margin-top: 0;
+color: #111827;
+border-bottom: 2px solid #22c55e;
+padding-bottom: 8px;
+}
+
+.about-container {
+display: flex;
+align-items: center;
+gap: 20px;
+}
+
+.profile-pic {
+width: 140px;
+height: 140px;
+border-radius: 50%;
+object-fit: cover;
+border: 3px solid #22c55e;
+}
+
+button {
+padding: 12px 24px;
+background-color: #22c55e;
+color: white;
+border: none;
+cursor: pointer;
+border-radius: 6px;
+font-size: 15px;
+}
+
+button:hover {
+background-color: #16a34a;
+}
+
+footer {
+background-color: #111827;
+color: #9ca3af;
+text-align: center;
+padding: 15px;
+margin-top: 40px;
+font-size: 14px;
+}
+
+.contact-form {
+display: flex;
+flex-direction: column;
+gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+padding: 12px;
+font-size: 14px;
+border-radius: 6px;
+border: 1px solid #d1d5db;
+}
+
+.contact-form textarea {
+resize: none;
+height: 100px;
+}
+
+@media (max-width: 768px) {
+
+    .about-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 10px;
+    }
+
+    section {
+        margin: 20px;
+    }
+}
+
+.project-images {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+}
+
+.project-images img {
+width: 100%;
+max-width: 400px;
+border-radius: 8px;
+box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+section {
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+section:hover {
+transform: translateY(-4px);
+box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+nav a.active {
+color: #22c55e;
+border-bottom: 2px solid #22c55e;
+padding-bottom: 4px;
+}
+ </style>
+ </head>
+ <body>
+ <header>
+ <h1>My college project</h1>
+ <p>simple project website</p>
+ </header>
+ <nav>
+    <a href="#about">About</a>
+    <a href="#project">Project</a>
+    <a href="#contact">Contact</a>
+</nav>
+<section id="about">
+    <h2>About Me</h2>
+	<div class="about-container">
+	<img src="profile.jpg" alt="Profile Photo" class="profile-pic">
+    <p>
+        I am an engineering student with an interest in web development and
+        software projects. This website is created as part of my college project.
+    </p>
+	</div>
+</section>
+<section id="project">
+    <h2>Project Details</h2>
+    <p><strong>Project Name:</strong> College Management System</p>
+    <p>
+        This project helps manage student records, courses, and faculty details
+        in a digital and efficient way.
+    </p>
+    <button onclick="showMessage()">Click Me</button>
+</section>
+<section id="contact">
+    <h2>contact</h2>
+	<p><strong>Email:</strong> atthapurammeghana@gmail.com</p>
+	<p style="font-size:13px;color:#6b7280;">
+    I usually respond within 24 hours.
+</p>
+	 <form action="contact.php" method="post" class="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+<section id="screenshots">
+    <h2>Project Screenshots</h2>
+    <div class="project-images">
+        <img src="images/project1.png" alt="Project Screenshot 1">
+        <img src="images/project2.png" alt="Project Screenshot 2">
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 My College Project</p>
+    <p>Designed & Developed by Meghana</p>
+</footer>
+<script>
+function showMessage() {
+alert("Button clicked! JavaScript is working.");
+}
+const links = document.querySelectorAll("nav a");
+
+links.forEach(link => {
+    link.addEventListener("click", () => {
+        links.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+    });
+});
+</script>
+</body>
+</html>
